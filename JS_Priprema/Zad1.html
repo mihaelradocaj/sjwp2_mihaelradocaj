@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zadatak 1</title>
+  </head>
+  <style>
+    h1 {
+      text-align: center;
+    }
+    #zvukovi {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      height: 40vh;
+    }
+    #zvukovi button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100px;
+      height: 100px;
+    }
+  </style>
+  <body>
+    <h1>Zvukovi</h1>
+    <div id="zvukovi">
+      <button id="zvuk1">Zvuk 1</button>
+      <button id="zvuk2">Zvuk 2</button>
+      <button id="zvuk3">Zvuk 3</button>
+      <button id="zvuk4">Zvuk 4</button>
+    </div>
+    <p style="text-align: center">
+      Pritisnuta tipka: <span id="pritisnuta-tipka">-</span>
+    </p>
+    <script>
+      const zvuk1 = new Audio("sounds/crash.mp3");
+      const zvuk2 = new Audio("sounds/tom-1.mp3");
+      const zvuk3 = new Audio("sounds/kick-bass.mp3");
+      const zvuk4 = new Audio("sounds/snare.mp3");
+      const pritisnutaTipka = document.getElementById("pritisnuta-tipka");
+
+      document.getElementById("zvuk1").addEventListener("click", () => {
+        zvuk1.play();
+      });
+
+      document.getElementById("zvuk1").addEventListener("keydown", (event) => {
+        if (event.key === "1") {
+          zvuk1.play();
+          pritisnutaTipka.textContent = "1";
+        }
+      });
+
+      document.getElementById("zvuk2").addEventListener("click", () => {
+        zvuk2.play();
+      });
+
+      document.getElementById("zvuk2").addEventListener("keydown", (event) => {
+        if (event.key === "2") {
+          zvuk2.play();
+          pritisnutaTipka.textContent = "2";
+        }
+      });
+
+      document.getElementById("zvuk3").addEventListener("click", () => {
+        zvuk3.play();
+      });
+
+      document.getElementById("zvuk3").addEventListener("keydown", (event) => {
+        if (event.key === "3") {
+          zvuk3.play();
+          pritisnutaTipka.textContent = "3";
+        }
+      });
+
+      document.getElementById("zvuk4").addEventListener("click", () => {
+        zvuk4.play();
+      });
+
+      document.getElementById("zvuk4").addEventListener("keydown", (event) => {
+        if (event.key === "4") {
+          zvuk4.play();
+          pritisnutaTipka.textContent = "4";
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          !(
+            event.key === "1" ||
+            event.key === "2" ||
+            event.key === "3" ||
+            event.key === "4"
+          )
+        ) {
+          pritisnutaTipka.textContent = "Ne postoji zvuk za tu tipku";
+        } else {
+          pritisnutaTipka.textContent = event.key;
+        }
+      });
+    </script>
+  </body>
+</html>
